@@ -1,8 +1,9 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 7 — README, final check
-- **Next action:** Phase 7 — write README.md (setup, run, demo steps, Mermaid architecture), final full check
+- **Phase:** done (all 7 phases complete)
+- **Next action:** Nothing left that is not blocked on a human. When a Groq key is added:
+  run `uv run python scripts/evaluate.py` for live-mode numbers and try the Tutor page live.
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -42,7 +43,10 @@
 - Phase 6 — evaluation script + results ✅ (offline mode)
   - [x] scripts/evaluate.py: hit rate, acc@1, decline accuracy per pipeline × category; results.md/csv with mode, model, date, caveats
   - [x] offline results: GraphRAG hit 100% / acc@1 93% / decline 100%; plain RAG 54% / 70% / 100%
-- Phase 7 — README, final check
+- Phase 7 — README, final check ✅
+  - [x] README.md (setup, run, 5-minute demo, Mermaid architecture, file guide, results + caveats); converted from UTF-16 to UTF-8
+  - [x] demo-step claims verified against the recommender
+  - [x] final: ruff clean, 68 tests pass, validator 0 errors, reseed idempotent, app server healthy
 
 ## Human Action Needed
 1. **Update one line in your `.env`:** set `NEO4J_URI=bolt://localhost:7689`.
