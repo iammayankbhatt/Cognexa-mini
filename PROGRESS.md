@@ -79,5 +79,10 @@
   suppressed same-concept terms and broke "recursive fibonacci"; scoped it to other concepts).
   Test set unchanged; before/after recorded in evaluation/results.md caveats.
 
+- Post-phase 7: the app showed a misleading "Cannot reach Neo4j" when `.env` still pointed at
+  another project's Neo4j on 7687 (AuthError). It now names the likely cause and the fix;
+  covered by `test_wrong_neo4j_credentials_show_a_targeted_message`. Also made sure `.env` is
+  loaded before the Neo4j password is read.
+
 ## Open bugs
 (none)

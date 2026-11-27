@@ -20,10 +20,14 @@ from neo4j import Driver, GraphDatabase
 MAX_DEPTH = 6  # upper bound for variable-length patterns; real depth is a parameter
 
 
+def neo4j_uri() -> str:
+    load_dotenv()  # process environment wins over .env (override=False)
+    return os.getenv("NEO4J_URI", "bolt://localhost:7689")
+
+
 @cache
 def get_driver() -> Driver:
-    load_dotenv()  # process environment wins over .env (override=False)
-    uri = os.getenv("NEO4J_URI", "bolt://localhost:7689")
+    uri = neo4j_uri()  # loads .env first
     auth = (os.getenv("NEO4J_USER", "neo4j"), os.getenv("NEO4J_PASSWORD", "cognexa-password"))
     driver = GraphDatabase.driver(uri, auth=auth)
     driver.verify_connectivity()

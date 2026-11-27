@@ -1,6 +1,7 @@
 """Cognexa Mini — Streamlit entry point.  Run:  uv run streamlit run app.py"""
 
 import streamlit as st
+from neo4j.exceptions import AuthError
 
 from cognexa_mini import graph, mastery
 from pages.common import CONCEPTS, mode_banner, state
@@ -30,9 +31,15 @@ with st.sidebar:
 
 try:
     nodes = graph.count_nodes()
-except Exception as err:  # Neo4j down or wrong NEO4J_URI
-    st.error(f"Cannot reach Neo4j: {err}\n\nStart it with `docker compose up -d` and check "
-             "`NEO4J_URI` (default `bolt://localhost:7689`).")
+except AuthError:  # reached a Neo4j, but not ours (or the password differs)
+    st.error(f"Neo4j at `{graph.neo4j_uri()}` rejected the Cognexa Mini credentials. This "
+             "usually means `NEO4J_URI` points at a different Neo4j (for example another "
+             "project on port 7687). Set `NEO4J_URI=bolt://localhost:7689` in `.env` and "
+             "restart the app.")
+    st.stop()
+except Exception as err:  # Neo4j not running
+    st.error(f"Cannot reach Neo4j at `{graph.neo4j_uri()}`: {err}\n\nStart it with "
+             "`docker compose up -d` (Cognexa Mini uses `bolt://localhost:7689`).")
     st.stop()
 if nodes.get("Chunk", 0) == 0:
     st.warning("The knowledge graph is empty. Run `uv run python scripts/seed_neo4j.py`.")

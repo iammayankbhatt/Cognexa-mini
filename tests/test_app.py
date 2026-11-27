@@ -53,6 +53,21 @@ def test_quiz_submission_updates_mastery_then_learning_path_renders():
     assert len(at.get("graphviz_chart")) == 1
 
 
+def test_wrong_neo4j_credentials_show_a_targeted_message(monkeypatch):
+    """E.g. NEO4J_URI pointing at another project's Neo4j: explain it, don't crash."""
+    from cognexa_mini import graph
+
+    monkeypatch.setenv("NEO4J_PASSWORD", "definitely-wrong")
+    graph.get_driver.cache_clear()
+    try:
+        at = AppTest.from_file(APP, default_timeout=TIMEOUT).run()
+        assert not at.exception
+        assert any("rejected the Cognexa Mini credentials" in e.value for e in at.error)
+    finally:
+        monkeypatch.undo()
+        graph.get_driver.cache_clear()
+
+
 def test_how_it_works_renders():
     at = app()
     at.switch_page("pages/how_it_works.py").run()
