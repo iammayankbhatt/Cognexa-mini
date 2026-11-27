@@ -1,0 +1,35 @@
+[project]
+name = "cognexa-mini"
+version = "0.1.0"
+description = "Minimal knowledge-graph-grounded DSA tutor (GraphRAG demo)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "neo4j>=6.4.1",
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.67.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

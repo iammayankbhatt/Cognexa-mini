@@ -1,0 +1,20 @@
+# The only service: a local Neo4j 5 database for the knowledge graph.
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: cognexa-neo4j
+    ports:
+      - "7474:7474"   # browser UI
+      - "7687:7687"   # bolt (Python driver)
+    environment:
+      NEO4J_AUTH: neo4j/cognexa-password
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p cognexa-password 'RETURN 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  neo4j_data:
