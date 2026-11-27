@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 5 — Streamlit UI
-- **Next action:** Phase 5 — app.py + pages (Tutor, Quiz, Learning path, How it works), graphviz views, run it
+- **Phase:** 6 — evaluation
+- **Next action:** Phase 6 — scripts/evaluate.py (hit rate, accuracy@1, decline accuracy per mode/category), write evaluation/results.md + .csv
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -32,7 +32,13 @@
   - [x] mastery.py (m += 0.3·w·(r−m), −0.05 diagnosis penalty, bands)
   - [x] recommender.py (R1 frontier gap, R2 review, R3 next unlocked, R4 new user, baseline)
   - [x] table-driven tests incl. functions→call_stack→recursion→dfs_tree_traversals chain
-- Phase 5 — Streamlit UI
+- Phase 5 — Streamlit UI ✅
+  - [x] app.py (st.navigation, sidebar banner + Reset session, Neo4j/seed checks)
+  - [x] Tutor: starters, GraphRAG / Plain RAG / Compare, [[id]] badges, "Why this answer?" trace + graphviz subgraph
+  - [x] Quiz: cluster → concept, 4 questions, score, explanations, diagnosed prerequisites, mastery update
+  - [x] Learning path: adaptive vs baseline, knowledge map coloured by band
+  - [x] How it works: pipeline diagram + explanation
+  - [x] tests/test_app.py (AppTest over all pages); real server started headless, /_stcore/health ok
 - Phase 6 — evaluation script + results
 - Phase 7 — README, final check
 
