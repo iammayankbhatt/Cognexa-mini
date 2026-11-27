@@ -4,8 +4,9 @@ services:
     image: neo4j:5
     container_name: cognexa-neo4j
     ports:
-      - "7474:7474"   # browser UI
-      - "7687:7687"   # bolt (Python driver)
+      # Host ports are shifted (+2) so this can run next to another local Neo4j.
+      - "7476:7474"   # browser UI  -> http://localhost:7476
+      - "7689:7687"   # bolt        -> bolt://localhost:7689
     environment:
       NEO4J_AUTH: neo4j/cognexa-password
     volumes:

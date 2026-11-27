@@ -1,0 +1,8 @@
+# Deliberately broken: a -> b -> c -> a is a prerequisite cycle.
+concepts:
+  - {id: a, name: A, cluster: X, difficulty: 1, order_index: 1, description: d,
+     aliases: [], keywords: [], prerequisites: [c], related: []}
+  - {id: b, name: B, cluster: X, difficulty: 1, order_index: 2, description: d,
+     aliases: [], keywords: [], prerequisites: [a], related: []}
+  - {id: c, name: C, cluster: X, difficulty: 1, order_index: 3, description: d,
+     aliases: [], keywords: [], prerequisites: [b], related: []}

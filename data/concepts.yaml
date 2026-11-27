@@ -1,0 +1,453 @@
+# Cognexa Mini — DSA prerequisite knowledge graph.
+# Edge meaning: A in B.prerequisites  =>  A must be learned before B.
+# order_index is a valid topological order (every prerequisite has a smaller index).
+# related is symmetric and listed on both ends.
+
+concepts:
+  # ---------------------------------------------------------------- foundations
+  - id: variables_memory
+    name: Variables and Memory
+    cluster: Foundations
+    difficulty: 1
+    order_index: 1
+    description: How a program names values, what assignment does, and how values live in memory.
+    aliases: [variables, variable, assignment, memory model]
+    keywords: [assign, assignment, value, name binding, mutable, immutable, "is vs ==", NameError, "is not defined", id()]
+    prerequisites: []
+    related: []
+
+  - id: control_flow
+    name: Control Flow
+    cluster: Foundations
+    difficulty: 1
+    order_index: 2
+    description: Conditionals and loops that decide which statements run and how often.
+    aliases: [loops, conditionals, if statements, for loop, while loop]
+    keywords: [if, else, elif, for, while, loop, break, continue, "infinite loop", "off by one", range, "loop never ends", condition]
+    prerequisites: [variables_memory]
+    related: []
+
+  - id: functions
+    name: Functions
+    cluster: Foundations
+    difficulty: 1
+    order_index: 3
+    description: Reusable named blocks of code with parameters, return values and local scope.
+    aliases: [function, functions, def, procedure, method]
+    keywords: [parameter, argument, return, "returns None", scope, local variable, UnboundLocalError, "positional argument", TypeError missing argument, def]
+    prerequisites: [control_flow]
+    related: []
+
+  - id: arrays
+    name: Arrays
+    cluster: Foundations
+    difficulty: 1
+    order_index: 4
+    description: Fixed-size, index-addressed contiguous sequences with O(1) random access.
+    aliases: [array, arrays, list indexing, static array]
+    keywords: [index, indexing, contiguous, IndexError, "list index out of range", element, subscript, "random access", slice]
+    prerequisites: [control_flow]
+    related: []
+
+  - id: strings
+    name: Strings
+    cluster: Foundations
+    difficulty: 1
+    order_index: 5
+    description: Immutable sequences of characters and the common operations on them.
+    aliases: [string, strings, text, characters]
+    keywords: [character, substring, immutable, concatenation, "str object does not support item assignment", palindrome, anagram, join, split, reverse a string]
+    prerequisites: [arrays]
+    related: []
+
+  # ---------------------------------------------------------------- memory
+  - id: pointers_references
+    name: Pointers and References
+    cluster: Memory
+    difficulty: 2
+    order_index: 6
+    description: Variables that refer to objects rather than holding them, enabling sharing and linking.
+    aliases: [pointers, pointer, references, reference, aliasing]
+    keywords: [reference, alias, aliasing, "points to", "same object", copy, "shallow copy", deep copy, NoneType, "AttributeError: 'NoneType'", "changed both lists", "list changed unexpectedly"]
+    prerequisites: [variables_memory]
+    related: []
+
+  - id: stack_heap_memory
+    name: Stack and Heap Memory
+    cluster: Memory
+    difficulty: 2
+    order_index: 7
+    description: The two memory regions a running program uses — short-lived call frames and long-lived objects.
+    aliases: [stack memory, heap memory, memory layout, stack vs heap]
+    keywords: [heap allocation, stack frame, lifetime, garbage collection, MemoryError, "out of memory", allocation, local variables]
+    prerequisites: [pointers_references, functions]
+    related: []
+
+  - id: call_stack
+    name: The Call Stack
+    cluster: Memory
+    difficulty: 2
+    order_index: 8
+    description: The runtime stack of frames that records active function calls and where each returns to.
+    aliases: [call stack, stack frames, execution stack]
+    keywords: [stack overflow, RecursionError, "maximum recursion depth", "recursion depth exceeded", "recursion limit", frame, traceback, "return address", crash, crashes, setrecursionlimit]
+    prerequisites: [functions, stack_heap_memory]
+    related: [stack]
+
+  # ---------------------------------------------------------------- recursion & analysis
+  - id: recursion
+    name: Recursion
+    cluster: Recursion and Analysis
+    difficulty: 2
+    order_index: 9
+    description: Solving a problem by having a function call itself on smaller inputs until a base case.
+    aliases: [recursion, recursive, recursive function, recursive call]
+    keywords: [base case, recursive case, "calls itself", factorial, fibonacci, "never stops", self-call, "recursive fibonacci"]
+    prerequisites: [call_stack]
+    related: [backtracking]
+
+  - id: time_complexity
+    name: Time Complexity
+    cluster: Recursion and Analysis
+    difficulty: 2
+    order_index: 10
+    description: Measuring how running time grows with input size using Big-O notation.
+    aliases: [big o, big-o, time complexity, asymptotic analysis, complexity]
+    keywords: [O(n), "O(n^2)", "O(log n)", "O(1)", growth rate, "too slow", "time limit exceeded", TLE, nested loop, worst case, runtime, efficient]
+    prerequisites: [control_flow]
+    related: []
+
+  - id: space_complexity
+    name: Space Complexity
+    cluster: Recursion and Analysis
+    difficulty: 2
+    order_index: 11
+    description: Measuring how much extra memory an algorithm needs as input grows, including the call stack.
+    aliases: [space complexity, memory complexity, auxiliary space]
+    keywords: [extra memory, auxiliary, in-place, "memory limit exceeded", "uses too much memory", MLE, "O(1) space"]
+    prerequisites: [time_complexity, stack_heap_memory]
+    related: []
+
+  - id: recurrence_relations
+    name: Recurrence Relations
+    cluster: Recursion and Analysis
+    difficulty: 3
+    order_index: 12
+    description: Equations like T(n) = 2T(n/2) + n that describe the cost of recursive algorithms.
+    aliases: [recurrence, recurrences, recurrence relation, master theorem]
+    keywords: [T(n), "2T(n/2)", master theorem, recursion tree, "n log n", solve recurrence, "complexity of recursive"]
+    prerequisites: [recursion, time_complexity]
+    related: []
+
+  # ---------------------------------------------------------------- linear structures
+  - id: dynamic_arrays
+    name: Dynamic Arrays
+    cluster: Linear Structures
+    difficulty: 2
+    order_index: 13
+    description: Resizable arrays (like Python lists) that grow by reallocating, giving amortised O(1) append.
+    aliases: [dynamic array, python list, arraylist, vector, resizable array]
+    keywords: [append, amortized, amortised, resize, capacity, doubling, "insert at front slow", "list.insert(0"]
+    prerequisites: [arrays, pointers_references, time_complexity]
+    related: []
+
+  - id: singly_linked_list
+    name: Singly Linked List
+    cluster: Linear Structures
+    difficulty: 2
+    order_index: 14
+    description: A chain of nodes where each node stores a value and a reference to the next node.
+    aliases: [linked list, linked lists, singly linked list, node list]
+    keywords: [node, next pointer, head, tail, "reverse a linked list", "'NoneType' object has no attribute 'next'", traverse, insert node, delete node, cycle]
+    prerequisites: [pointers_references, stack_heap_memory]
+    related: []
+
+  - id: stack
+    name: Stack (Data Structure)
+    cluster: Linear Structures
+    difficulty: 1
+    order_index: 15
+    description: A last-in-first-out collection supporting push, pop and peek.
+    aliases: [stack data structure, lifo, stack adt]
+    keywords: [push, pop, peek, LIFO, "balanced parentheses", "valid parentheses", undo, "pop from empty list"]
+    prerequisites: [arrays, singly_linked_list]
+    related: [call_stack]
+
+  - id: queue
+    name: Queue
+    cluster: Linear Structures
+    difficulty: 1
+    order_index: 16
+    description: A first-in-first-out collection supporting enqueue and dequeue.
+    aliases: [queue, fifo, deque]
+    keywords: [enqueue, dequeue, FIFO, collections.deque, popleft, "pop(0) slow", buffer, "first in first out"]
+    prerequisites: [arrays, singly_linked_list]
+    related: []
+
+  - id: priority_queue_adt
+    name: Priority Queue (ADT)
+    cluster: Linear Structures
+    difficulty: 2
+    order_index: 17
+    description: An abstract collection where removal always returns the highest-priority (e.g. smallest) item.
+    aliases: [priority queue, pq, priority queues]
+    keywords: [priority, heapq, "smallest element", "highest priority", insert, extract-min, scheduling, "k largest"]
+    prerequisites: [queue]
+    related: [binary_heap]
+
+  # ---------------------------------------------------------------- searching & hashing
+  - id: binary_search
+    name: Binary Search
+    cluster: Searching and Hashing
+    difficulty: 2
+    order_index: 18
+    description: Finding a target in a sorted array by repeatedly halving the search range.
+    aliases: [binary search, bisect, bisection search]
+    keywords: [sorted array, mid, low, high, "halve", "O(log n) search", "infinite loop binary search", lower bound, bisect_left]
+    prerequisites: [arrays, time_complexity]
+    related: []
+
+  - id: two_pointers
+    name: Two Pointers
+    cluster: Searching and Hashing
+    difficulty: 2
+    order_index: 19
+    description: Scanning an array with two indices that move toward each other or in the same direction.
+    aliases: [two pointers, two-pointer, two pointer technique]
+    keywords: [left and right, "pair sum", "two sum sorted", "remove duplicates", "move pointers", sliding window, partition, "reverse in place"]
+    prerequisites: [arrays]
+    related: [quick_sort]
+
+  - id: hash_functions
+    name: Hash Functions
+    cluster: Searching and Hashing
+    difficulty: 2
+    order_index: 20
+    description: Functions that map keys to integers so they can be placed in array buckets.
+    aliases: [hash function, hashing, hash]
+    keywords: [hash(), hashable, "unhashable type", "TypeError: unhashable type: 'list'", bucket index, modulo, uniform distribution, collision]
+    prerequisites: [arrays]
+    related: []
+
+  - id: hash_tables
+    name: Hash Tables
+    cluster: Searching and Hashing
+    difficulty: 2
+    order_index: 21
+    description: Key-value stores (like Python dict and set) with average O(1) lookup using hashing.
+    aliases: [hash table, hash map, hashmap, dictionary, dict, set, hash tables]
+    keywords: [lookup, KeyError, collision, chaining, "open addressing", load factor, "count frequencies", "two sum", "O(1) lookup"]
+    prerequisites: [hash_functions, singly_linked_list]
+    related: []
+
+  # ---------------------------------------------------------------- sorting
+  - id: elementary_sorts
+    name: Elementary Sorts
+    cluster: Sorting
+    difficulty: 1
+    order_index: 22
+    description: Simple quadratic sorting algorithms — bubble, selection and insertion sort.
+    aliases: [bubble sort, selection sort, insertion sort, simple sorting, sorting basics]
+    keywords: [swap, "sorted order", stable, "O(n^2) sort", comparison, "adjacent elements", sort]
+    prerequisites: [arrays, time_complexity]
+    related: []
+
+  - id: divide_and_conquer
+    name: Divide and Conquer
+    cluster: Sorting
+    difficulty: 3
+    order_index: 23
+    description: Splitting a problem into independent subproblems, solving them recursively and combining results.
+    aliases: [divide and conquer, divide-and-conquer, d&c]
+    keywords: [split, combine, subproblem, "split in half", conquer, "merge results"]
+    prerequisites: [recursion, recurrence_relations]
+    related: []
+
+  - id: merge_sort
+    name: Merge Sort
+    cluster: Sorting
+    difficulty: 2
+    order_index: 24
+    description: A stable O(n log n) sort that splits the array in half, sorts each half and merges them.
+    aliases: [merge sort, mergesort]
+    keywords: [merge, "merge two sorted", halves, stable sort, "O(n log n)", extra array]
+    prerequisites: [divide_and_conquer, elementary_sorts]
+    related: []
+
+  - id: quick_sort
+    name: Quick Sort
+    cluster: Sorting
+    difficulty: 3
+    order_index: 25
+    description: An in-place sort that partitions around a pivot and recursively sorts each side.
+    aliases: [quick sort, quicksort]
+    keywords: [pivot, partition, Lomuto, Hoare, "worst case O(n^2)", "already sorted", randomized pivot, in-place]
+    prerequisites: [divide_and_conquer, elementary_sorts]
+    related: [two_pointers]
+
+  - id: tree_basics
+    name: Tree Basics
+    cluster: Trees
+    difficulty: 1
+    order_index: 26
+    description: Hierarchical structures of nodes with a root, children, leaves, depth and height.
+    aliases: [tree, trees, tree data structure]
+    keywords: [root, leaf, child, parent, height, depth, subtree, hierarchy, "n-ary"]
+    prerequisites: [singly_linked_list]
+    related: []
+
+  - id: binary_tree
+    name: Binary Tree
+    cluster: Trees
+    difficulty: 2
+    order_index: 27
+    description: A tree in which every node has at most two children, left and right.
+    aliases: [binary tree, binary trees]
+    keywords: [left child, right child, "TreeNode", full, complete, balanced, "height of tree", "max depth"]
+    prerequisites: [tree_basics]
+    related: []
+
+  - id: dfs_tree_traversals
+    name: DFS Tree Traversals
+    cluster: Trees
+    difficulty: 2
+    order_index: 28
+    description: Preorder, inorder and postorder traversals that visit a binary tree depth-first.
+    aliases: [tree traversal, inorder, preorder, postorder, tree traversals]
+    keywords: [inorder traversal, preorder traversal, postorder traversal, "visit left then right", "traverse a tree", "recursive traversal"]
+    prerequisites: [binary_tree, recursion]
+    related: [dfs]
+
+  - id: level_order_traversal
+    name: Level-Order Traversal
+    cluster: Trees
+    difficulty: 2
+    order_index: 29
+    description: Visiting a tree level by level, from the root downwards, using a queue.
+    aliases: [level order, level-order traversal, bfs on tree, breadth first traversal]
+    keywords: ["level by level", "each level", "row by row", "zigzag", "right side view", "tree levels"]
+    prerequisites: [binary_tree, queue]
+    related: [bfs]
+
+  - id: bst
+    name: Binary Search Tree
+    cluster: Trees
+    difficulty: 2
+    order_index: 30
+    description: A binary tree where left subtree keys are smaller and right subtree keys are larger than the node.
+    aliases: [bst, binary search tree, binary search trees]
+    keywords: [insert, search, "validate bst", "left smaller right larger", ordered, "inorder sorted", skewed, "degenerate"]
+    prerequisites: [binary_tree, binary_search]
+    related: []
+
+  - id: binary_heap
+    name: Binary Heap
+    cluster: Trees
+    difficulty: 3
+    order_index: 31
+    description: A complete binary tree stored in an array where each parent is no larger than its children (min-heap).
+    aliases: [heap, binary heap, min heap, max heap, min-heap, max-heap]
+    keywords: [heapify, sift up, sift down, "heap property", "parent index", "2*i+1", heappush, heappop]
+    prerequisites: [binary_tree, priority_queue_adt]
+    related: [priority_queue_adt]
+
+  - id: heap_sort
+    name: Heap Sort
+    cluster: Sorting
+    difficulty: 3
+    order_index: 32
+    description: An in-place O(n log n) sort that builds a max-heap and repeatedly moves the maximum to the end.
+    aliases: [heap sort, heapsort]
+    keywords: [build heap, "extract max", "in-place n log n", unstable sort]
+    prerequisites: [binary_heap, elementary_sorts]
+    related: []
+
+  # ---------------------------------------------------------------- graphs
+  - id: graph_representation
+    name: Graph Representation
+    cluster: Graphs
+    difficulty: 2
+    order_index: 33
+    description: Storing vertices and edges as adjacency lists or adjacency matrices.
+    aliases: [graph, graphs, adjacency list, adjacency matrix, graph representation]
+    keywords: [vertex, vertices, edge, edges, directed, undirected, weighted, neighbours, neighbors, "store a graph"]
+    prerequisites: [arrays, singly_linked_list]
+    related: []
+
+  - id: bfs
+    name: Breadth-First Search
+    cluster: Graphs
+    difficulty: 2
+    order_index: 34
+    description: Exploring a graph layer by layer from a source using a queue; finds shortest paths in unweighted graphs.
+    aliases: [bfs, breadth first search, breadth-first search]
+    keywords: ["shortest path unweighted", "fewest steps", "minimum moves", visited, layer, "nearest", "grid shortest path"]
+    prerequisites: [graph_representation, queue]
+    related: [level_order_traversal]
+
+  - id: dfs
+    name: Depth-First Search
+    cluster: Graphs
+    difficulty: 2
+    order_index: 35
+    description: Exploring a graph by going as deep as possible before backtracking, via recursion or an explicit stack.
+    aliases: [dfs, depth first search, depth-first search]
+    keywords: [visited set, "connected components", "number of islands", "cycle detection", "explore deeply", "flood fill"]
+    prerequisites: [graph_representation, recursion, stack]
+    related: [dfs_tree_traversals]
+
+  - id: topological_sort
+    name: Topological Sort
+    cluster: Graphs
+    difficulty: 3
+    order_index: 36
+    description: Ordering the vertices of a directed acyclic graph so every edge points forward.
+    aliases: [topological sort, topological ordering, topo sort, toposort]
+    keywords: [DAG, dependencies, "course schedule", prerequisites order, Kahn, in-degree, "build order", "task ordering"]
+    prerequisites: [dfs]
+    related: []
+
+  # ---------------------------------------------------------------- paradigms
+  - id: greedy
+    name: Greedy Algorithms
+    cluster: Paradigms
+    difficulty: 2
+    order_index: 37
+    description: Building a solution by repeatedly taking the locally best choice.
+    aliases: [greedy, greedy algorithm, greedy algorithms]
+    keywords: ["locally optimal", "activity selection", "interval scheduling", "coin change greedy", "always pick", exchange argument]
+    prerequisites: [elementary_sorts]
+    related: []
+
+  - id: dijkstra
+    name: Dijkstra's Algorithm
+    cluster: Graphs
+    difficulty: 3
+    order_index: 38
+    description: Single-source shortest paths on graphs with non-negative edge weights using a min-heap.
+    aliases: [dijkstra, dijkstra's algorithm, dijkstras]
+    keywords: ["shortest path weighted", "weighted graph", relax, relaxation, distance, "negative weights", "minimum cost path"]
+    prerequisites: [bfs, binary_heap, greedy]
+    related: []
+
+  - id: backtracking
+    name: Backtracking
+    cluster: Paradigms
+    difficulty: 3
+    order_index: 39
+    description: Building candidates incrementally and undoing choices that cannot lead to a valid solution.
+    aliases: [backtracking, backtrack]
+    keywords: [permutations, combinations, subsets, "n-queens", sudoku, "undo choice", prune, "generate all"]
+    prerequisites: [recursion]
+    related: [recursion]
+
+  - id: dp_fundamentals
+    name: Dynamic Programming Fundamentals
+    cluster: Paradigms
+    difficulty: 3
+    order_index: 40
+    description: Solving overlapping subproblems once and reusing the answers via memoisation or tabulation.
+    aliases: [dynamic programming, dp, memoization, memoisation, tabulation]
+    keywords: [overlapping subproblems, "optimal substructure", memo, lru_cache, "dp table", "bottom up", "top down", "climbing stairs", knapsack, "fibonacci slow"]
+    prerequisites: [recursion, dynamic_arrays]
+    related: []
