@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 6 — evaluation
-- **Next action:** Phase 6 — scripts/evaluate.py (hit rate, accuracy@1, decline accuracy per mode/category), write evaluation/results.md + .csv
+- **Phase:** 7 — README, final check
+- **Next action:** Phase 7 — write README.md (setup, run, demo steps, Mermaid architecture), final full check
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -39,7 +39,9 @@
   - [x] Learning path: adaptive vs baseline, knowledge map coloured by band
   - [x] How it works: pipeline diagram + explanation
   - [x] tests/test_app.py (AppTest over all pages); real server started headless, /_stcore/health ok
-- Phase 6 — evaluation script + results
+- Phase 6 — evaluation script + results ✅ (offline mode)
+  - [x] scripts/evaluate.py: hit rate, acc@1, decline accuracy per pipeline × category; results.md/csv with mode, model, date, caveats
+  - [x] offline results: GraphRAG hit 100% / acc@1 93% / decline 100%; plain RAG 54% / 70% / 100%
 - Phase 7 — README, final check
 
 ## Human Action Needed
@@ -66,6 +68,12 @@
 - Phase 4: when a whole prerequisite chain was weak, de-duplication kept an R2 "review" and
   dropped the R1 recommendation (with its explanatory path) for the same concept. Now R1 and
   the longest path win. Caught by `test_r1_prefers_deepest_gap`.
+
+- Phase 6: first eval run exposed substring confusion in the offline classifier ("binary search
+  tree" also matched "binary search", "priority queue" matched "queue"): GraphRAG acc@1 was
+  81% overall, 60% on direct. Added a cross-concept longest-match rule (a first version also
+  suppressed same-concept terms and broke "recursive fibonacci"; scoped it to other concepts).
+  Test set unchanged; before/after recorded in evaluation/results.md caveats.
 
 ## Open bugs
 (none)

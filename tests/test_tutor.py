@@ -61,6 +61,18 @@ def test_traversal_depth_is_at_most_two():
     assert "arrays" not in trace["weak_prerequisites"]  # 3 hops away, beyond depth 2
 
 
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("Explain how a priority queue decides which item comes out next", "priority_queue_adt"),
+        ("Insert 5 into this binary search tree, where does it go?", "bst"),
+        ("Why is my recursive fibonacci so slow?", "recursion"),  # same-concept terms add up
+    ],
+)
+def test_offline_classifier_longest_match_wins(question, expected):
+    assert tutor.offline_classify(question)["concepts"][0]["id"] == expected
+
+
 def _fake_llm(monkeypatch, classify_reply):
     monkeypatch.setattr(llm, "is_live", lambda: True)
 

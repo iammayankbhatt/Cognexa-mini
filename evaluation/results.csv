@@ -1,0 +1,11 @@
+mode,model,date,pipeline,category,prerequisite hit rate,concept acc@1,decline accuracy
+offline,none (offline mode),2026-11-27,GraphRAG,unnamed_prerequisite,100% (12/12),92% (11/12),100% (12/12)
+offline,none (offline mode),2026-11-27,GraphRAG,direct,100% (10/10),90% (9/10),100% (10/10)
+offline,none (offline mode),2026-11-27,GraphRAG,multi_concept,100% (4/4),100% (5/5),100% (5/5)
+offline,none (offline mode),2026-11-27,GraphRAG,off_topic,–,–,100% (3/3)
+offline,none (offline mode),2026-11-27,GraphRAG,all,100% (26/26),93% (25/27),100% (30/30)
+offline,none (offline mode),2026-11-27,Plain RAG,unnamed_prerequisite,58% (7/12),58% (7/12),100% (12/12)
+offline,none (offline mode),2026-11-27,Plain RAG,direct,50% (5/10),90% (9/10),100% (10/10)
+offline,none (offline mode),2026-11-27,Plain RAG,multi_concept,50% (2/4),60% (3/5),100% (5/5)
+offline,none (offline mode),2026-11-27,Plain RAG,off_topic,–,–,100% (3/3)
+offline,none (offline mode),2026-11-27,Plain RAG,all,54% (14/26),70% (19/27),100% (30/30)

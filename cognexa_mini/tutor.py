@@ -71,11 +71,23 @@ def offline_classify(question: str) -> dict:
     ids, terms, matrix = _concept_index()
     q = question.lower()
     similarity = matrix @ embed([question])[0]
+    # Collect every term match as (start, end, concept, term, weight).
+    hits = []
+    for cid in ids:
+        names, keywords = terms[cid]
+        for weight, patterns in ((3.0, names), (1.5, keywords)):
+            for p in patterns:
+                hits += [(m.start(), m.end(), cid, p.pattern, weight) for m in p.finditer(q)]
+    # Longest match wins across concepts: "binary search tree" is not also a mention of
+    # "binary search", and "priority queue" is not a mention of "queue".
+    hits = [h for h in hits if not any(o[2] != h[2] and o[0] <= h[0] and h[1] <= o[1]
+                                       and o[1] - o[0] > h[1] - h[0] for o in hits)]
+    lexical_by = {cid: 0.0 for cid in ids}
+    for _, _, cid, _, weight in {(0, 0, c, p, w) for _, _, c, p, w in hits}:  # once per term
+        lexical_by[cid] += weight
     scored = []
     for i, cid in enumerate(ids):
-        names, keywords = terms[cid]
-        lexical = 3.0 * sum(bool(p.search(q)) for p in names)
-        lexical += 1.5 * sum(bool(p.search(q)) for p in keywords)
+        lexical = lexical_by[cid]
         scored.append((lexical + 4.0 * float(similarity[i]), lexical, cid))
     scored.sort(reverse=True)
     top_score, top_lexical, _ = scored[0]
