@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 4 — quiz, mastery, recommender
-- **Next action:** Phase 4 — write quiz.py, mastery.py, recommender.py (pure functions) + table-driven tests
+- **Phase:** 5 — Streamlit UI
+- **Next action:** Phase 5 — app.py + pages (Tutor, Quiz, Learning path, How it works), graphviz views, run it
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -27,7 +27,11 @@
   - [x] plain_rag.py: MiniLM embeddings, top-6 cosine, off-topic threshold 0.25 (chosen a priori)
   - [x] tutor.py: classify (LLM JSON + offline fallback) -> traverse (depth 2 + related) -> gather (intent kinds, 2500-token budget) -> answer
   - [x] tests: canonical recursion→call_stack case, plain RAG, off-topic decline, mastery-aware ranking, LLM fallbacks
-- Phase 4 — quiz, mastery, recommender
+- Phase 4 — quiz, mastery, recommender ✅
+  - [x] quiz.py (grade, grade_quiz with diagnosed prerequisites)
+  - [x] mastery.py (m += 0.3·w·(r−m), −0.05 diagnosis penalty, bands)
+  - [x] recommender.py (R1 frontier gap, R2 review, R3 next unlocked, R4 new user, baseline)
+  - [x] table-driven tests incl. functions→call_stack→recursion→dfs_tree_traversals chain
 - Phase 5 — Streamlit UI
 - Phase 6 — evaluation script + results
 - Phase 7 — README, final check
@@ -52,6 +56,10 @@
   returned `order_index` as a column and ordered by it.
 - Phase 2: binary_tree example asserted the mirrored node at the wrong position (caught by
   reading before running); binary_heap note was 451 words, trimmed to the 450 limit.
+
+- Phase 4: when a whole prerequisite chain was weak, de-duplication kept an R2 "review" and
+  dropped the R1 recommendation (with its explanatory path) for the same concept. Now R1 and
+  the longest path win. Caught by `test_r1_prefers_deepest_gap`.
 
 ## Open bugs
 (none)
