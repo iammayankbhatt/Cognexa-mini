@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 3 — tutor + plain RAG
-- **Next action:** Phase 3 — write llm.py (Groq client + offline detection), tutor.py stages, plain_rag.py, tests
+- **Phase:** 4 — quiz, mastery, recommender
+- **Next action:** Phase 4 — write quiz.py, mastery.py, recommender.py (pure functions) + table-driven tests
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -21,7 +21,12 @@
   - [x] Searching and Hashing (4) · [x] Sorting (6) · [x] Trees (6) · [x] Graphs (5) · [x] Paradigms (3)
   - [x] data/eval/testset.jsonl (12 unnamed_prerequisite, 10 direct, 5 multi_concept, 3 off_topic)
   - [x] strict validator test; 200 chunks seeded
-- Phase 3 — tutor + plain RAG (offline + live)
+- Phase 3 — tutor + plain RAG ✅ (live path covered by stubbed tests; real Groq call pending key)
+  - [x] removed generic keywords (if/for/node/depth/crash…) from concepts.yaml before any evaluation
+  - [x] llm.py: Groq via openai client, model from GROQ_MODEL, any failure -> None -> offline
+  - [x] plain_rag.py: MiniLM embeddings, top-6 cosine, off-topic threshold 0.25 (chosen a priori)
+  - [x] tutor.py: classify (LLM JSON + offline fallback) -> traverse (depth 2 + related) -> gather (intent kinds, 2500-token budget) -> answer
+  - [x] tests: canonical recursion→call_stack case, plain RAG, off-topic decline, mastery-aware ranking, LLM fallbacks
 - Phase 4 — quiz, mastery, recommender
 - Phase 5 — Streamlit UI
 - Phase 6 — evaluation script + results
@@ -34,13 +39,17 @@
    `.env`, so until you change it, run commands with `NEO4J_URI=bolt://localhost:7689` in the
    environment (process env overrides `.env`). The seed script refuses to write into a database
    that holds non-Cognexa-Mini data, so the other project's DB is safe either way.
+2. **(Optional) Live AI:** put a Groq key in `.env` as `GROQ_API_KEY=...` and set `GROQ_MODEL`.
+   Groq's models page (checked 2026-11-27) lists `openai/gpt-oss-120b` and `openai/gpt-oss-20b`
+   as current production models (the Llama 3.x IDs are listed as deprecated). Without these the
+   app runs fully in offline mode. After adding them, re-run `uv run python scripts/evaluate.py`
+   to get live-mode numbers.
 
 ## Bugs found and fixed
 - Phase 1: `docker compose up` failed — port 7474 already allocated by another local project's
   Neo4j. Fixed by remapping host ports to 7476/7689 (see Human Action Needed #1).
 - Phase 1: Cypher `ORDER BY pre.order_index` after an aggregation is invalid in Neo4j 5;
   returned `order_index` as a column and ordered by it.
-
 - Phase 2: binary_tree example asserted the mirrored node at the wrong position (caught by
   reading before running); binary_heap note was 451 words, trimmed to the 450 limit.
 
