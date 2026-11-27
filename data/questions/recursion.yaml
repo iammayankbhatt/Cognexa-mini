@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the purpose of the base case in a recursive function?"
+    difficulty: 1
+    options: ["To stop the recursion with a direct answer", "To make the function faster", "To call the function again", "To declare variables"]
+    answer: "To stop the recursion with a direct answer"
+    explanation: "Without a reachable base case the calls never stop."
+    diagnoses_prereq: null
+  - question: "`def f(n): return n * f(n - 1)` is called as `f(5)`. What happens?"
+    difficulty: 2
+    options: ["RecursionError: maximum recursion depth exceeded", "It returns 120", "It returns 0", "It loops forever without error"]
+    answer: "RecursionError: maximum recursion depth exceeded"
+    explanation: "There is no base case, so frames keep being pushed until the stack limit is reached."
+    diagnoses_prereq: call_stack
+  - question: "How many frames are on the call stack at the deepest point of `factorial(4)` with base case `n == 0`?"
+    difficulty: 2
+    options: ["5", "4", "1", "24"]
+    answer: "5"
+    explanation: "Frames for n = 4, 3, 2, 1 and 0 are all active at once."
+    diagnoses_prereq: call_stack
+  - question: "Which recursive step is guaranteed to reach base case `n <= 0` for any positive integer n?"
+    difficulty: 3
+    options: ["f(n - 1)", "f(n + 1)", "f(n)", "f(-n) when n is negative only"]
+    answer: "f(n - 1)"
+    explanation: "Each step must move strictly closer to the base case."
+    diagnoses_prereq: null

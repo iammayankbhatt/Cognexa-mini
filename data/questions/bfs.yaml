@@ -1,0 +1,25 @@
+questions:
+  - question: "BFS finds shortest paths in which kind of graph?"
+    difficulty: 1
+    options: ["Unweighted graphs", "Graphs with negative weights", "Any weighted graph", "Only trees"]
+    answer: "Unweighted graphs"
+    explanation: "It minimises the number of edges, not their total weight."
+    diagnoses_prereq: null
+  - question: "What is BFS's time complexity with an adjacency list?"
+    difficulty: 1
+    options: ["O(V + E)", "O(V^2)", "O(E log V)", "O(V * E)"]
+    answer: "O(V + E)"
+    explanation: "Each vertex is dequeued once and each edge examined a constant number of times."
+    diagnoses_prereq: graph_representation
+  - question: "Why does BFS process vertices in order of distance from the source?"
+    difficulty: 2
+    options: ["Its FIFO queue handles earlier-discovered (closer) vertices first", "It sorts vertices by distance", "It uses recursion", "It visits neighbours randomly"]
+    answer: "Its FIFO queue handles earlier-discovered (closer) vertices first"
+    explanation: "All distance-d vertices are dequeued before any distance-(d+1) vertex."
+    diagnoses_prereq: queue
+  - question: "When should BFS mark a vertex as visited?"
+    difficulty: 2
+    options: ["When it is enqueued", "When it is dequeued", "After the search ends", "Never; distances are enough"]
+    answer: "When it is enqueued"
+    explanation: "Marking late lets the same vertex be enqueued many times."
+    diagnoses_prereq: null

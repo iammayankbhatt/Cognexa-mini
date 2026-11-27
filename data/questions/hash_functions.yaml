@@ -1,0 +1,25 @@
+questions:
+  - question: "What error does `{[1, 2]: 'x'}` raise?"
+    difficulty: 1
+    options: ["TypeError: unhashable type: 'list'", "KeyError", "IndexError", "No error"]
+    answer: "TypeError: unhashable type: 'list'"
+    explanation: "Lists are mutable and cannot be hashed; use a tuple."
+    diagnoses_prereq: null
+  - question: "How is a hash code turned into a bucket index?"
+    difficulty: 1
+    options: ["hash(key) % capacity", "hash(key) // capacity", "len(key) % capacity", "sorted(key)[0]"]
+    answer: "hash(key) % capacity"
+    explanation: "The modulo keeps the result inside the array's valid index range."
+    diagnoses_prereq: arrays
+  - question: "Why is summing character codes a poor string hash?"
+    difficulty: 2
+    options: ["All anagrams collide", "It is not deterministic", "It is too slow", "It produces negative numbers"]
+    answer: "All anagrams collide"
+    explanation: "Addition ignores order, so 'listen' and 'silent' hash equally."
+    diagnoses_prereq: null
+  - question: "Which property must every hash function have?"
+    difficulty: 2
+    options: ["Equal keys always produce equal hashes", "Different keys never collide", "Hashes are always prime", "Hashes are sorted"]
+    answer: "Equal keys always produce equal hashes"
+    explanation: "Collisions are unavoidable, but determinism is mandatory."
+    diagnoses_prereq: null

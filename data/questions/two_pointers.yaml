@@ -1,0 +1,25 @@
+questions:
+  - question: "In a sorted array, a[left] + a[right] is less than the target. Which pointer moves?"
+    difficulty: 1
+    options: ["left moves right", "right moves left", "both move", "neither; return None"]
+    answer: "left moves right"
+    explanation: "Only increasing the smaller element can raise the sum."
+    diagnoses_prereq: null
+  - question: "What is the time complexity of the two-pointer pair-sum on a sorted array?"
+    difficulty: 1
+    options: ["O(n)", "O(n^2)", "O(log n)", "O(n log n)"]
+    answer: "O(n)"
+    explanation: "Each pointer moves at most n times in total."
+    diagnoses_prereq: null
+  - question: "Why does the opposite-ends pair-sum technique fail on unsorted input?"
+    difficulty: 2
+    options: ["Moving a pointer no longer predictably increases or decreases the sum", "Unsorted arrays cannot be indexed", "The loop would never end", "It works on unsorted input"]
+    answer: "Moving a pointer no longer predictably increases or decreases the sum"
+    explanation: "The discard rule depends on order."
+    diagnoses_prereq: null
+  - question: "Removing duplicates in place with slow/fast pointers needs how much extra space?"
+    difficulty: 2
+    options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"]
+    answer: "O(1)"
+    explanation: "Kept elements are written back into the same array slots by index."
+    diagnoses_prereq: arrays

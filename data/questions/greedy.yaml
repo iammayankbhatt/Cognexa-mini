@@ -1,0 +1,25 @@
+questions:
+  - question: "What defines a greedy algorithm?"
+    difficulty: 1
+    options: ["It takes the locally best choice at each step and never revisits it", "It tries every possible solution", "It stores subproblem answers in a table", "It always uses recursion"]
+    answer: "It takes the locally best choice at each step and never revisits it"
+    explanation: "Greedy commits to choices; backtracking and DP do not."
+    diagnoses_prereq: null
+  - question: "For maximum non-overlapping meetings, sort by:"
+    difficulty: 2
+    options: ["Earliest finish time", "Earliest start time", "Shortest duration", "Latest start time"]
+    answer: "Earliest finish time"
+    explanation: "Finishing early leaves the most room for the remaining meetings."
+    diagnoses_prereq: elementary_sorts
+  - question: "With coins {1, 3, 4}, how many coins does greedy use for amount 6, and what is optimal?"
+    difficulty: 2
+    options: ["Greedy 3, optimal 2", "Greedy 2, optimal 2", "Greedy 3, optimal 3", "Greedy 4, optimal 2"]
+    answer: "Greedy 3, optimal 2"
+    explanation: "Greedy takes 4 + 1 + 1; the optimum is 3 + 3."
+    diagnoses_prereq: null
+  - question: "What usually dominates the running time of a sort-then-scan greedy algorithm?"
+    difficulty: 2
+    options: ["The O(n log n) sort", "The O(n) scan", "Recursion overhead", "Hashing"]
+    answer: "The O(n log n) sort"
+    explanation: "A single linear pass is cheaper than the sort."
+    diagnoses_prereq: elementary_sorts

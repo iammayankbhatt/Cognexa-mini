@@ -1,0 +1,25 @@
+questions:
+  - question: "Which error do you get when you access `.next` on a reference that is `None`?"
+    difficulty: 1
+    options: ["AttributeError: 'NoneType' object has no attribute 'next'", "IndexError", "KeyError", "RecursionError"]
+    answer: "AttributeError: 'NoneType' object has no attribute 'next'"
+    explanation: "`None` is the empty reference; following it is an error."
+    diagnoses_prereq: null
+  - question: "`grid = [[0] * 2] * 2; grid[0][0] = 5`. What is `grid`?"
+    difficulty: 2
+    options: ["[[5, 0], [5, 0]]", "[[5, 0], [0, 0]]", "[[5, 5], [5, 5]]", "An error"]
+    answer: "[[5, 0], [5, 0]]"
+    explanation: "Both rows are references to the same inner list."
+    diagnoses_prereq: variables_memory
+  - question: "What does a shallow copy of a list of lists share with the original?"
+    difficulty: 2
+    options: ["The inner lists", "Nothing", "Only the first element", "The outer list object"]
+    answer: "The inner lists"
+    explanation: "A shallow copy creates a new outer list holding references to the same inner objects."
+    diagnoses_prereq: null
+  - question: "After `b = a`, which statement about `a` and `b` is true?"
+    difficulty: 1
+    options: ["They are aliases for the same object", "b is an independent copy", "b is None", "a is deleted"]
+    answer: "They are aliases for the same object"
+    explanation: "Assignment binds another name to the same object; no copy is made."
+    diagnoses_prereq: variables_memory

@@ -1,0 +1,25 @@
+questions:
+  - question: "What happens when you run `s = 'cat'; s[0] = 'b'`?"
+    difficulty: 1
+    options: ["TypeError: 'str' object does not support item assignment", "s becomes 'bat'", "IndexError", "s becomes 'b'"]
+    answer: "TypeError: 'str' object does not support item assignment"
+    explanation: "Python strings are immutable; build a new string instead, e.g. 'b' + s[1:]."
+    diagnoses_prereq: null
+  - question: "What does `'hello'[1:4]` evaluate to?"
+    difficulty: 1
+    options: ["'ell'", "'ello'", "'hell'", "'el'"]
+    answer: "'ell'"
+    explanation: "Slicing includes the start index 1 and stops before index 4, exactly like array slicing."
+    diagnoses_prereq: arrays
+  - question: "Why is `''.join(pieces)` preferred over repeated `s += piece` in a long loop?"
+    difficulty: 2
+    options: ["Each += copies the whole string, giving O(n^2) total", "+= is not allowed on strings", "join sorts the pieces", "join uses less syntax only"]
+    answer: "Each += copies the whole string, giving O(n^2) total"
+    explanation: "Immutable strings mean every concatenation builds a new copy; join builds the result once."
+    diagnoses_prereq: null
+  - question: "What is the time complexity of reading `s[i]` for a Python string?"
+    difficulty: 2
+    options: ["O(1)", "O(n)", "O(i)", "O(log n)"]
+    answer: "O(1)"
+    explanation: "Strings are stored like arrays, so indexing is constant time."
+    diagnoses_prereq: arrays

@@ -1,0 +1,25 @@
+questions:
+  - question: "How much memory does an adjacency list use?"
+    difficulty: 1
+    options: ["O(V + E)", "O(V^2)", "O(E^2)", "O(V)"]
+    answer: "O(V + E)"
+    explanation: "One entry per vertex plus one (or two) per edge."
+    diagnoses_prereq: null
+  - question: "Which representation tests whether edge (u, v) exists in O(1)?"
+    difficulty: 1
+    options: ["Adjacency matrix", "Adjacency list", "Edge list", "None of them"]
+    answer: "Adjacency matrix"
+    explanation: "It is a direct 2D array lookup m[u][v]."
+    diagnoses_prereq: arrays
+  - question: "In an undirected graph stored as an adjacency list, each edge appears how many times?"
+    difficulty: 2
+    options: ["Twice", "Once", "Four times", "It depends on the weight"]
+    answer: "Twice"
+    explanation: "Once in u's list and once in v's list."
+    diagnoses_prereq: null
+  - question: "An adjacency list is classically described as an array of what?"
+    difficulty: 2
+    options: ["Linked lists of neighbours", "Matrices", "Hash functions", "Binary trees"]
+    answer: "Linked lists of neighbours"
+    explanation: "One slot per vertex, each holding a chain of its neighbours."
+    diagnoses_prereq: singly_linked_list

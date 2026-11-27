@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the auxiliary space of reversing a list in place with two indices?"
+    difficulty: 1
+    options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"]
+    answer: "O(1)"
+    explanation: "Only a fixed number of variables is used beyond the input."
+    diagnoses_prereq: null
+  - question: "A recursive function with no extra data structures recurses n levels deep. What is its space complexity?"
+    difficulty: 2
+    options: ["O(n)", "O(1)", "O(log n)", "O(n^2)"]
+    answer: "O(n)"
+    explanation: "Each active call holds a stack frame, so n frames coexist."
+    diagnoses_prereq: stack_heap_memory
+  - question: "Which is the classic time-for-space trade in duplicate detection?"
+    difficulty: 2
+    options: ["Use a hash set: O(n) time but O(n) extra space", "Use nested loops: O(n) time and O(n) space", "Sort with no memory at all in O(1) time", "Use recursion to save memory"]
+    answer: "Use a hash set: O(n) time but O(n) extra space"
+    explanation: "The set buys speed with memory."
+    diagnoses_prereq: time_complexity
+  - question: "Why does `def f(a): return 0 if not a else a[0] + f(a[1:])` use O(n^2) total memory allocation?"
+    difficulty: 3
+    options: ["Each slice copies the remaining list", "Addition allocates memory", "Python stores every return value", "Lists double their size"]
+    answer: "Each slice copies the remaining list"
+    explanation: "Slices of sizes n-1, n-2, ... add up to O(n^2) copied elements."
+    diagnoses_prereq: null

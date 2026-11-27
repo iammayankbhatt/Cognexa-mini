@@ -1,0 +1,25 @@
+questions:
+  - question: "After enqueue(1), enqueue(2), enqueue(3), dequeue(), which item is at the front?"
+    difficulty: 1
+    options: ["2", "3", "1", "The queue is empty"]
+    answer: "2"
+    explanation: "FIFO: 1 left first, 2 is next."
+    diagnoses_prereq: null
+  - question: "Why is `list.pop(0)` a bad dequeue operation in Python?"
+    difficulty: 2
+    options: ["It shifts every remaining element, costing O(n)", "It removes the last element", "It is not allowed on lists", "It sorts the list"]
+    answer: "It shifts every remaining element, costing O(n)"
+    explanation: "Lists are contiguous arrays; use collections.deque.popleft() for O(1)."
+    diagnoses_prereq: arrays
+  - question: "A linked-list queue keeps which references to make both enqueue and dequeue O(1)?"
+    difficulty: 2
+    options: ["head and tail", "head only", "tail only", "every node's previous node"]
+    answer: "head and tail"
+    explanation: "Dequeue at the head, enqueue after the tail."
+    diagnoses_prereq: singly_linked_list
+  - question: "Which data structure should BFS use to hold the frontier?"
+    difficulty: 1
+    options: ["A queue", "A stack", "A set", "A sorted list"]
+    answer: "A queue"
+    explanation: "FIFO order processes vertices in order of discovery, layer by layer."
+    diagnoses_prereq: null

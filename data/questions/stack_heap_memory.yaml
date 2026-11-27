@@ -1,0 +1,25 @@
+questions:
+  - question: "What is stored in a function's stack frame?"
+    difficulty: 1
+    options: ["Its parameters and local variables", "All objects ever created", "The source code", "Global variables only"]
+    answer: "Its parameters and local variables"
+    explanation: "A frame holds the call's locals (as references) and bookkeeping like the return address."
+    diagnoses_prereq: functions
+  - question: "A function creates a list, stores it in a local variable and returns it. What happens to the list after the call?"
+    difficulty: 2
+    options: ["It survives because the caller holds a reference", "It is destroyed with the frame", "It is copied onto the stack", "It becomes None"]
+    answer: "It survives because the caller holds a reference"
+    explanation: "Heap objects live as long as something references them; the returned value is such a reference."
+    diagnoses_prereq: pointers_references
+  - question: "In CPython, where do list objects live?"
+    difficulty: 2
+    options: ["On the heap", "On the stack", "In the CPU registers", "In the source file"]
+    answer: "On the heap"
+    explanation: "All Python objects are heap-allocated; frames only hold references to them."
+    diagnoses_prereq: null
+  - question: "Why is the stack region usually much smaller than the heap?"
+    difficulty: 3
+    options: ["It only needs to hold active call frames", "It stores only integers", "The operating system forbids large stacks", "Heap memory is slower so it is larger"]
+    answer: "It only needs to hold active call frames"
+    explanation: "Frames are short-lived and LIFO, so a modest fixed-size region normally suffices."
+    diagnoses_prereq: null

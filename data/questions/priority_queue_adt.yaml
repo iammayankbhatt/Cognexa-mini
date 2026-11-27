@@ -1,0 +1,25 @@
+questions:
+  - question: "A min-priority queue receives 5, 1, 4. What does extract_min return?"
+    difficulty: 1
+    options: ["1", "5", "4", "The first inserted item"]
+    answer: "1"
+    explanation: "Removal follows priority, not arrival order."
+    diagnoses_prereq: queue
+  - question: "With a binary heap, what are the costs of insert and extract-min?"
+    difficulty: 2
+    options: ["O(log n) and O(log n)", "O(1) and O(n)", "O(n) and O(1)", "O(n log n) and O(1)"]
+    answer: "O(log n) and O(log n)"
+    explanation: "A heap balances both operations at logarithmic cost."
+    diagnoses_prereq: null
+  - question: "How do you get max-priority behaviour from Python's heapq?"
+    difficulty: 2
+    options: ["Push negated priorities", "Call heapq.reverse()", "Use heappop(..., max=True)", "Sort the list after every push"]
+    answer: "Push negated priorities"
+    explanation: "heapq is a min-heap; negating keys turns the largest into the smallest."
+    diagnoses_prereq: null
+  - question: "How does a FIFO queue relate to a priority queue?"
+    difficulty: 2
+    options: ["It is a priority queue where priority is arrival time", "They are unrelated", "A queue is always faster", "A priority queue cannot hold duplicates"]
+    answer: "It is a priority queue where priority is arrival time"
+    explanation: "Same add/remove interface; only the 'next item' rule differs."
+    diagnoses_prereq: queue

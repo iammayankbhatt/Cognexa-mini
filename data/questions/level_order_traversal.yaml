@@ -1,0 +1,25 @@
+questions:
+  - question: "Which data structure drives level-order traversal?"
+    difficulty: 1
+    options: ["A queue", "A stack", "A hash set", "A heap"]
+    answer: "A queue"
+    explanation: "FIFO order processes shallower nodes first."
+    diagnoses_prereq: queue
+  - question: "Tree: root 1, children 2 and 3, and 2 has child 4. What is the level order?"
+    difficulty: 1
+    options: ["1, 2, 3, 4", "1, 2, 4, 3", "4, 2, 3, 1", "2, 1, 3, 4"]
+    answer: "1, 2, 3, 4"
+    explanation: "Depth 0, then depth 1 left to right, then depth 2."
+    diagnoses_prereq: binary_tree
+  - question: "How do you know how many nodes belong to the current level?"
+    difficulty: 2
+    options: ["Read the queue length at the start of the level", "Count leaves", "Use the tree height", "Check node.val"]
+    answer: "Read the queue length at the start of the level"
+    explanation: "At that moment the queue holds exactly the current level."
+    diagnoses_prereq: null
+  - question: "If you replace the queue with a stack in the same loop, what order do you get?"
+    difficulty: 2
+    options: ["A depth-first order", "The same level order", "Sorted order", "Reverse level order"]
+    answer: "A depth-first order"
+    explanation: "LIFO dives into the most recently discovered child."
+    diagnoses_prereq: queue

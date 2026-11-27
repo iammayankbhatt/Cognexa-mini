@@ -1,8 +1,8 @@
 # PROGRESS
 
 ## Autopilot State
-- **Phase:** 2 — content, questions, testset
-- **Next action:** Phase 2 — write notes + questions cluster by cluster (Foundations first), then testset.jsonl
+- **Phase:** 3 — tutor + plain RAG
+- **Next action:** Phase 3 — write llm.py (Groq client + offline detection), tutor.py stages, plain_rag.py, tests
 
 ### Phase checkpoints
 - Phase 0 — setup ✅
@@ -16,10 +16,11 @@
   - [x] scripts/validate_data.py (ids, cycles, order_index, sections, answers, diagnoses, snippets; `--partial`)
   - [x] cognexa_mini/graph.py (MERGE seeding, parameterised queries) + scripts/seed_neo4j.py
   - [x] tests: validator (cyclic fixture), traversal depth, related, topological order
-- Phase 2 — content, questions, testset (cluster by cluster)
-  - [ ] Foundations (5) · [ ] Memory (3) · [ ] Recursion and Analysis (4) · [ ] Linear Structures (5)
-  - [ ] Searching and Hashing (4) · [ ] Sorting (6) · [ ] Trees (5) · [ ] Graphs (5) · [ ] Paradigms (3)
-  - [ ] data/eval/testset.jsonl (30 items) · [ ] strict validator test
+- Phase 2 — content, questions, testset ✅
+  - [x] Foundations (5) · [x] Memory (3) · [x] Recursion and Analysis (4) · [x] Linear Structures (5)
+  - [x] Searching and Hashing (4) · [x] Sorting (6) · [x] Trees (6) · [x] Graphs (5) · [x] Paradigms (3)
+  - [x] data/eval/testset.jsonl (12 unnamed_prerequisite, 10 direct, 5 multi_concept, 3 off_topic)
+  - [x] strict validator test; 200 chunks seeded
 - Phase 3 — tutor + plain RAG (offline + live)
 - Phase 4 — quiz, mastery, recommender
 - Phase 5 — Streamlit UI
@@ -39,6 +40,9 @@
   Neo4j. Fixed by remapping host ports to 7476/7689 (see Human Action Needed #1).
 - Phase 1: Cypher `ORDER BY pre.order_index` after an aggregation is invalid in Neo4j 5;
   returned `order_index` as a column and ordered by it.
+
+- Phase 2: binary_tree example asserted the mirrored node at the wrong position (caught by
+  reading before running); binary_heap note was 451 words, trimmed to the 450 limit.
 
 ## Open bugs
 (none)

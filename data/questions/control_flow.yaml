@@ -1,0 +1,25 @@
+questions:
+  - question: "Which values does `for i in range(1, 5)` produce?"
+    difficulty: 1
+    options: ["1, 2, 3, 4", "1, 2, 3, 4, 5", "0, 1, 2, 3, 4", "2, 3, 4, 5"]
+    answer: "1, 2, 3, 4"
+    explanation: "`range(start, stop)` includes start and stops before stop."
+    diagnoses_prereq: null
+  - question: "`i = 0` then `while i < 10: print(i)` runs forever. Why?"
+    difficulty: 1
+    options: ["`i` is never changed inside the loop", "`print` cannot be used in loops", "`while` needs a `break`", "10 is too large"]
+    answer: "`i` is never changed inside the loop"
+    explanation: "The condition depends on `i`; without `i += 1` the condition never becomes false."
+    diagnoses_prereq: variables_memory
+  - question: "How many times does the body run in `for i in range(n): for j in range(n): ...`?"
+    difficulty: 2
+    options: ["n * n", "2 * n", "n", "n + 1"]
+    answer: "n * n"
+    explanation: "The inner loop runs n times for each of the n outer iterations."
+    diagnoses_prereq: null
+  - question: "What does `continue` do inside a loop?"
+    difficulty: 2
+    options: ["Skips to the next iteration", "Exits the loop", "Exits the function", "Restarts the loop from the first element"]
+    answer: "Skips to the next iteration"
+    explanation: "`continue` skips the rest of the current iteration; `break` leaves the loop."
+    diagnoses_prereq: null

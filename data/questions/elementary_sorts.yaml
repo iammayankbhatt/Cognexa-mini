@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the worst-case time complexity of insertion sort?"
+    difficulty: 1
+    options: ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"]
+    answer: "O(n^2)"
+    explanation: "Reverse-sorted input makes the inner loop shift every prefix element."
+    diagnoses_prereq: time_complexity
+  - question: "On already sorted input, insertion sort runs in:"
+    difficulty: 2
+    options: ["O(n)", "O(n^2)", "O(n log n)", "O(1)"]
+    answer: "O(n)"
+    explanation: "Each inner loop stops after one comparison."
+    diagnoses_prereq: time_complexity
+  - question: "Which of these elementary sorts is NOT stable?"
+    difficulty: 2
+    options: ["Selection sort", "Insertion sort", "Bubble sort", "All of them are stable"]
+    answer: "Selection sort"
+    explanation: "Its long-distance swap can move an element past an equal one."
+    diagnoses_prereq: null
+  - question: "`result = nums.sort()` then `print(result[0])` fails. Why?"
+    difficulty: 1
+    options: ["list.sort() sorts in place and returns None", "sort() needs a key", "nums is a tuple", "sort() returns a generator"]
+    answer: "list.sort() sorts in place and returns None"
+    explanation: "Use sorted(nums) for a new list, or read nums after sorting."
+    diagnoses_prereq: arrays

@@ -1,0 +1,25 @@
+questions:
+  - question: "In a min-heap, where is the smallest element?"
+    difficulty: 1
+    options: ["At the root (index 0)", "At the last index", "In the leftmost leaf", "Anywhere"]
+    answer: "At the root (index 0)"
+    explanation: "The heap property makes every parent no larger than its children."
+    diagnoses_prereq: null
+  - question: "What is the parent index of i in a 0-based array heap?"
+    difficulty: 2
+    options: ["(i - 1) // 2", "i // 2", "2i + 1", "i - 1"]
+    answer: "(i - 1) // 2"
+    explanation: "Inverse of the child formulas 2i + 1 and 2i + 2."
+    diagnoses_prereq: binary_tree
+  - question: "Why are heap push and pop O(log n)?"
+    difficulty: 2
+    options: ["They follow one root-to-leaf path in a complete tree of height log n", "They sort the array", "They scan all leaves", "They use hashing"]
+    answer: "They follow one root-to-leaf path in a complete tree of height log n"
+    explanation: "Sift-up and sift-down each move one level per swap."
+    diagnoses_prereq: binary_tree
+  - question: "Which interface does a binary heap usually implement?"
+    difficulty: 1
+    options: ["Priority queue", "FIFO queue", "Dictionary", "Stack"]
+    answer: "Priority queue"
+    explanation: "push = insert, pop = extract-min, a[0] = peek."
+    diagnoses_prereq: priority_queue_adt

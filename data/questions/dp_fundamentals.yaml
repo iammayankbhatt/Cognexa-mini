@@ -1,0 +1,25 @@
+questions:
+  - question: "Which two properties signal that dynamic programming applies?"
+    difficulty: 1
+    options: ["Optimal substructure and overlapping subproblems", "Sorted input and unique keys", "A DAG and non-negative weights", "Greedy choice and stability"]
+    answer: "Optimal substructure and overlapping subproblems"
+    explanation: "Answers compose from smaller answers, and the same subproblems repeat."
+    diagnoses_prereq: null
+  - question: "Memoised recursive Fibonacci fails for n = 5000 with `RecursionError`. What is the best fix?"
+    difficulty: 2
+    options: ["Use a bottom-up table", "Remove the cache", "Use a bigger cache", "Use floats"]
+    answer: "Use a bottom-up table"
+    explanation: "Tabulation has no recursion depth; top-down is still recursive."
+    diagnoses_prereq: recursion
+  - question: "Memoisation reduces naive Fibonacci from O(2^n) to:"
+    difficulty: 2
+    options: ["O(n)", "O(log n)", "O(n^2)", "O(1)"]
+    answer: "O(n)"
+    explanation: "Each of the n subproblems is computed once."
+    diagnoses_prereq: null
+  - question: "In bottom-up coin change, `best = [0] + [INF] * amount` holds answers for amounts 0..amount. What structure is this table?"
+    difficulty: 2
+    options: ["A dynamic array indexed by subproblem", "A linked list", "A binary heap", "A hash set"]
+    answer: "A dynamic array indexed by subproblem"
+    explanation: "O(1) indexing lets each entry read earlier answers instantly."
+    diagnoses_prereq: dynamic_arrays

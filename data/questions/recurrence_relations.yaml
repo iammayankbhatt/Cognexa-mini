@@ -1,0 +1,25 @@
+questions:
+  - question: "Which recurrence describes merge sort?"
+    difficulty: 2
+    options: ["T(n) = 2T(n/2) + O(n)", "T(n) = T(n/2) + O(1)", "T(n) = T(n-1) + O(n)", "T(n) = 2T(n-1) + O(1)"]
+    answer: "T(n) = 2T(n/2) + O(n)"
+    explanation: "Two half-size recursive calls plus linear merging."
+    diagnoses_prereq: recursion
+  - question: "What does T(n) = T(n/2) + O(1) solve to?"
+    difficulty: 2
+    options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"]
+    answer: "O(log n)"
+    explanation: "Halving gives log n levels with constant work each, like binary search."
+    diagnoses_prereq: time_complexity
+  - question: "What is the running time of naive recursive Fibonacci?"
+    difficulty: 2
+    options: ["Exponential", "O(n)", "O(n log n)", "O(log n)"]
+    answer: "Exponential"
+    explanation: "Each call makes two more calls, so calls grow roughly like 1.6^n."
+    diagnoses_prereq: recursion
+  - question: "Using the master theorem, what is T(n) = 4T(n/2) + O(n)?"
+    difficulty: 3
+    options: ["O(n^2)", "O(n log n)", "O(n)", "O(n^2 log n)"]
+    answer: "O(n^2)"
+    explanation: "log_2(4) = 2 > d = 1, so the leaves dominate: O(n^2)."
+    diagnoses_prereq: null

@@ -1,0 +1,25 @@
+questions:
+  - question: "After push(1), push(2), push(3), pop(), what is on top of the stack?"
+    difficulty: 1
+    options: ["2", "3", "1", "The stack is empty"]
+    answer: "2"
+    explanation: "LIFO: 3 was removed, leaving 2 on top."
+    diagnoses_prereq: null
+  - question: "Using a Python list as a stack, which pair of operations is O(1)?"
+    difficulty: 1
+    options: ["append() and pop()", "insert(0, x) and pop(0)", "append() and pop(0)", "insert(0, x) and pop()"]
+    answer: "append() and pop()"
+    explanation: "Working at the end of the array never shifts elements."
+    diagnoses_prereq: arrays
+  - question: "In a linked-list stack, where should the top be for O(1) push and pop?"
+    difficulty: 2
+    options: ["At the head", "At the tail", "In the middle", "It does not matter"]
+    answer: "At the head"
+    explanation: "Inserting or removing the head is a constant-time reference change; removing the tail of a singly linked list needs O(n)."
+    diagnoses_prereq: singly_linked_list
+  - question: "A bracket checker returns True for '((' . What is missing?"
+    difficulty: 2
+    options: ["A final check that the stack is empty", "A check for ')' characters", "Sorting the input", "A queue instead of a stack"]
+    answer: "A final check that the stack is empty"
+    explanation: "Unclosed brackets remain on the stack and must make the result False."
+    diagnoses_prereq: null

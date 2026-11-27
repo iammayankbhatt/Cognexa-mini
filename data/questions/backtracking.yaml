@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the 'backtrack' step in backtracking?"
+    difficulty: 1
+    options: ["Undoing the last choice before trying the next one", "Sorting the input", "Returning the first answer found", "Clearing the result list"]
+    answer: "Undoing the last choice before trying the next one"
+    explanation: "Reverting shared state keeps branches independent."
+    diagnoses_prereq: null
+  - question: "How many subsets does a set of n elements have?"
+    difficulty: 1
+    options: ["2^n", "n!", "n^2", "n"]
+    answer: "2^n"
+    explanation: "Each element is either taken or skipped."
+    diagnoses_prereq: null
+  - question: "Your subsets function returns a list of empty lists. What went wrong?"
+    difficulty: 2
+    options: ["It appended `path` instead of a copy `path[:]`", "The base case is missing", "It sorted the input", "It used a set"]
+    answer: "It appended `path` instead of a copy `path[:]`"
+    explanation: "Every entry references the same list, which is empty after all pops."
+    diagnoses_prereq: null
+  - question: "In backtracking, each level of the decision tree corresponds to:"
+    difficulty: 2
+    options: ["One recursive call", "One loop over the whole input", "One hash lookup", "One sort"]
+    answer: "One recursive call"
+    explanation: "Recursing makes the next choice; returning backs up."
+    diagnoses_prereq: recursion

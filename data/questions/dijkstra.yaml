@@ -1,0 +1,25 @@
+questions:
+  - question: "Dijkstra's algorithm requires which condition on edge weights?"
+    difficulty: 1
+    options: ["They must be non-negative", "They must be integers", "They must all be equal", "They must be positive primes"]
+    answer: "They must be non-negative"
+    explanation: "A negative edge can make an already-settled distance wrong."
+    diagnoses_prereq: greedy
+  - question: "Which data structure lets Dijkstra pick the closest unsettled vertex in O(log V)?"
+    difficulty: 1
+    options: ["A min-heap", "A FIFO queue", "A stack", "A hash set"]
+    answer: "A min-heap"
+    explanation: "heappop returns the smallest tentative distance."
+    diagnoses_prereq: binary_heap
+  - question: "Dijkstra differs from BFS mainly by:"
+    difficulty: 2
+    options: ["Replacing the FIFO queue with a priority queue on distance", "Using recursion", "Ignoring visited vertices", "Only working on trees"]
+    answer: "Replacing the FIFO queue with a priority queue on distance"
+    explanation: "It expands the cheapest vertex instead of the earliest discovered."
+    diagnoses_prereq: bfs
+  - question: "With heapq and no decrease-key, a popped entry (d, u) has d > dist[u]. What should you do?"
+    difficulty: 3
+    options: ["Skip it as a stale entry", "Update dist[u] to d", "Stop the algorithm", "Push it again"]
+    answer: "Skip it as a stale entry"
+    explanation: "A shorter distance for u was already found and processed."
+    diagnoses_prereq: null

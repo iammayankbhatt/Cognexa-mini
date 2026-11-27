@@ -1,0 +1,25 @@
+questions:
+  - question: "In a BST, where are keys smaller than a node stored?"
+    difficulty: 1
+    options: ["In its left subtree", "In its right subtree", "At the root", "Anywhere"]
+    answer: "In its left subtree"
+    explanation: "Left is smaller, right is larger, for every node."
+    diagnoses_prereq: null
+  - question: "Inserting 1, 2, 3, 4, 5 in order into an empty BST gives which height?"
+    difficulty: 2
+    options: ["4 (a chain)", "2", "log 5", "1"]
+    answer: "4 (a chain)"
+    explanation: "Sorted inserts create a degenerate tree, so operations become O(n)."
+    diagnoses_prereq: binary_tree
+  - question: "Searching a balanced BST is like which algorithm on an array?"
+    difficulty: 2
+    options: ["Binary search", "Linear search", "Bubble sort", "Two pointers"]
+    answer: "Binary search"
+    explanation: "Each comparison discards half the remaining keys."
+    diagnoses_prereq: binary_search
+  - question: "Why is checking only `node.left.key < node.key < node.right.key` at each node not enough to validate a BST?"
+    difficulty: 3
+    options: ["A deeper descendant can violate an ancestor's bound", "It is enough", "It ignores leaf values", "It only fails on empty trees"]
+    answer: "A deeper descendant can violate an ancestor's bound"
+    explanation: "Pass lower and upper bounds down the recursion."
+    diagnoses_prereq: null

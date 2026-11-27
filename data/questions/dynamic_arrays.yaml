@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the amortised cost of `append` on a dynamic array that doubles its capacity?"
+    difficulty: 2
+    options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"]
+    answer: "O(1)"
+    explanation: "Resizes are rare enough that total copying over n appends is O(n), so O(1) each on average."
+    diagnoses_prereq: time_complexity
+  - question: "What happens when a full dynamic array receives another append?"
+    difficulty: 1
+    options: ["A larger block is allocated and elements are copied over", "The append fails", "The oldest element is dropped", "Only the new element moves to the heap"]
+    answer: "A larger block is allocated and elements are copied over"
+    explanation: "Growth is reallocation plus copy, then the reference is switched to the new block."
+    diagnoses_prereq: pointers_references
+  - question: "Why is `lst.insert(0, x)` O(n) for a Python list?"
+    difficulty: 2
+    options: ["All existing elements shift right", "The list is re-sorted", "Python searches for position 0", "It always triggers a resize"]
+    answer: "All existing elements shift right"
+    explanation: "The storage is a contiguous array, so inserting at the front shifts everything."
+    diagnoses_prereq: arrays
+  - question: "Why does doubling capacity give amortised O(1) appends while growing by +1 does not?"
+    difficulty: 3
+    options: ["Geometric growth makes total copying O(n); +1 growth copies on every append, O(n^2) total", "Doubling avoids copying entirely", "+1 growth uses more memory", "There is no difference"]
+    answer: "Geometric growth makes total copying O(n); +1 growth copies on every append, O(n^2) total"
+    explanation: "Copies 1 + 2 + 4 + ... sum to under 2n, while 1 + 2 + 3 + ... + n is quadratic."
+    diagnoses_prereq: time_complexity

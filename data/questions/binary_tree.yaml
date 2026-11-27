@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the maximum number of children a binary tree node can have?"
+    difficulty: 1
+    options: ["2", "1", "3", "Unlimited"]
+    answer: "2"
+    explanation: "Each node has a left and a right reference, either possibly None."
+    diagnoses_prereq: tree_basics
+  - question: "How many nodes does a perfect binary tree of height 2 (edges) contain?"
+    difficulty: 2
+    options: ["7", "4", "3", "8"]
+    answer: "7"
+    explanation: "2^(h+1) - 1 = 2^3 - 1 = 7."
+    diagnoses_prereq: null
+  - question: "What is the height of a degenerate binary tree with n nodes (each node has one child)?"
+    difficulty: 2
+    options: ["n - 1", "log n", "n / 2", "1"]
+    answer: "n - 1"
+    explanation: "It is effectively a linked list."
+    diagnoses_prereq: tree_basics
+  - question: "`max_depth(root.left)` crashes with `AttributeError: 'NoneType' object has no attribute 'left'`. What is missing?"
+    difficulty: 1
+    options: ["A base case for root being None", "A loop", "A global counter", "Sorting the tree"]
+    answer: "A base case for root being None"
+    explanation: "Missing children are None and must be handled before following references."
+    diagnoses_prereq: null

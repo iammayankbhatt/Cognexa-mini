@@ -1,0 +1,25 @@
+questions:
+  - question: "What are the three steps of divide and conquer?"
+    difficulty: 1
+    options: ["Divide, conquer, combine", "Sort, search, merge", "Push, pop, peek", "Guess, check, repeat"]
+    answer: "Divide, conquer, combine"
+    explanation: "Split the problem, solve parts recursively, merge their answers."
+    diagnoses_prereq: null
+  - question: "An algorithm splits input in half, recurses on both halves and does O(n) combine work. Its cost is:"
+    difficulty: 2
+    options: ["O(n log n)", "O(n)", "O(log n)", "O(n^2)"]
+    answer: "O(n log n)"
+    explanation: "T(n) = 2T(n/2) + O(n) solves to O(n log n)."
+    diagnoses_prereq: recurrence_relations
+  - question: "When is divide and conquer the wrong choice and dynamic programming better?"
+    difficulty: 3
+    options: ["When subproblems overlap and repeat", "When the input is sorted", "When n is small", "When the combine step is O(1)"]
+    answer: "When subproblems overlap and repeat"
+    explanation: "D&C assumes independent subproblems; repeated ones should be memoised."
+    diagnoses_prereq: null
+  - question: "A D&C function calls itself on `(lo, mid)` where `mid = (lo + hi) // 2` with no base case for `lo == hi`. What happens?"
+    difficulty: 2
+    options: ["RecursionError: maximum recursion depth exceeded", "It returns the right answer", "IndexError", "It returns None immediately"]
+    answer: "RecursionError: maximum recursion depth exceeded"
+    explanation: "Without a base case the range stops shrinking at one element and calls repeat forever."
+    diagnoses_prereq: recursion

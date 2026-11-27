@@ -1,0 +1,25 @@
+questions:
+  - question: "After partitioning, where is the pivot?"
+    difficulty: 1
+    options: ["In its final sorted position", "At index 0", "At the end of the array", "Removed from the array"]
+    answer: "In its final sorted position"
+    explanation: "Everything smaller is before it and everything larger after it."
+    diagnoses_prereq: null
+  - question: "Quick sort with the last element as pivot is given already sorted input. What is its running time?"
+    difficulty: 2
+    options: ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"]
+    answer: "O(n^2)"
+    explanation: "Every partition is maximally lopsided, giving n levels of O(n) work."
+    diagnoses_prereq: divide_and_conquer
+  - question: "Why does quick sort need no combine step?"
+    difficulty: 2
+    options: ["Partitioning already places elements on the correct side of the pivot", "It uses a merge internally", "The recursion returns sorted copies", "It does need one"]
+    answer: "Partitioning already places elements on the correct side of the pivot"
+    explanation: "Once both sides are sorted in place, the whole range is sorted."
+    diagnoses_prereq: divide_and_conquer
+  - question: "Is standard in-place quick sort stable?"
+    difficulty: 2
+    options: ["No", "Yes", "Only with a random pivot", "Only for integers"]
+    answer: "No"
+    explanation: "Partition swaps can reorder equal elements."
+    diagnoses_prereq: elementary_sorts

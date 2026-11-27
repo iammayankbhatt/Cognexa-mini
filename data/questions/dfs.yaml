@@ -1,0 +1,25 @@
+questions:
+  - question: "What does DFS need that tree traversals do not?"
+    difficulty: 1
+    options: ["A visited set", "A queue", "A sorted adjacency list", "Edge weights"]
+    answer: "A visited set"
+    explanation: "Graphs can have cycles and multiple paths to the same vertex."
+    diagnoses_prereq: graph_representation
+  - question: "Recursive DFS on a 100x100 grid crashes with `RecursionError`. What is the standard fix?"
+    difficulty: 2
+    options: ["Use an explicit stack instead of recursion", "Use BFS distances", "Sort the grid first", "Remove the visited set"]
+    answer: "Use an explicit stack instead of recursion"
+    explanation: "A long path means deep recursion; an explicit stack lives on the heap."
+    diagnoses_prereq: stack
+  - question: "In recursive DFS, what does returning from a call correspond to?"
+    difficulty: 2
+    options: ["Backtracking to the previous vertex", "Finding the shortest path", "Restarting the search", "Marking the vertex unvisited"]
+    answer: "Backtracking to the previous vertex"
+    explanation: "The caller's frame resumes exploring its remaining neighbours."
+    diagnoses_prereq: recursion
+  - question: "How do you count connected components with DFS?"
+    difficulty: 2
+    options: ["Start a DFS from each unvisited vertex and count the starts", "Count the edges", "Run DFS once from vertex 0", "Count vertices with no neighbours"]
+    answer: "Start a DFS from each unvisited vertex and count the starts"
+    explanation: "Each new start discovers exactly one new component."
+    diagnoses_prereq: null

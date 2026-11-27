@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the time complexity of accessing the k-th element of a singly linked list?"
+    difficulty: 1
+    options: ["O(k)", "O(1)", "O(log k)", "O(n^2)"]
+    answer: "O(k)"
+    explanation: "You must follow k next references from the head."
+    diagnoses_prereq: null
+  - question: "While reversing a list, you write `head.next = prev` before saving `head.next`. What goes wrong?"
+    difficulty: 2
+    options: ["The rest of the list is lost", "It raises IndexError", "The list is sorted", "Nothing, it works"]
+    answer: "The rest of the list is lost"
+    explanation: "The only reference to the next node was overwritten, so those nodes are unreachable."
+    diagnoses_prereq: pointers_references
+  - question: "Your loop `while node.next:` crashes with `AttributeError: 'NoneType' object has no attribute 'next'`. When does this happen?"
+    difficulty: 2
+    options: ["When node itself is None, e.g. an empty list", "When the list has exactly 2 nodes", "When values are negative", "When the list is sorted"]
+    answer: "When node itself is None, e.g. an empty list"
+    explanation: "Following a reference from None is invalid; check `node` before `node.next`."
+    diagnoses_prereq: pointers_references
+  - question: "Why can a linked list grow without ever resizing?"
+    difficulty: 2
+    options: ["Each node is a separate heap allocation linked by references", "It reserves memory for 1000 nodes", "Python lists are linked lists", "It stores values in the stack"]
+    answer: "Each node is a separate heap allocation linked by references"
+    explanation: "Nodes need not be contiguous, so adding one just allocates one more object."
+    diagnoses_prereq: stack_heap_memory

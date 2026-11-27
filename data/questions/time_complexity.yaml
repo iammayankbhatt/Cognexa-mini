@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the time complexity of two nested loops, each running n times?"
+    difficulty: 1
+    options: ["O(n^2)", "O(n)", "O(2n)", "O(log n)"]
+    answer: "O(n^2)"
+    explanation: "Nested loops multiply: n * n iterations."
+    diagnoses_prereq: control_flow
+  - question: "Simplify O(3n^2 + 10n + 5)."
+    difficulty: 1
+    options: ["O(n^2)", "O(3n^2)", "O(n^2 + n)", "O(n)"]
+    answer: "O(n^2)"
+    explanation: "Drop constants and lower-order terms."
+    diagnoses_prereq: null
+  - question: "`while n > 1: n = n // 2` runs how many times, asymptotically?"
+    difficulty: 2
+    options: ["O(log n)", "O(n)", "O(n / 2)", "O(1)"]
+    answer: "O(log n)"
+    explanation: "Halving n reaches 1 after about log2(n) iterations."
+    diagnoses_prereq: control_flow
+  - question: "A loop calls `if x in my_list` for each of n items, with my_list of size n. What is the total cost?"
+    difficulty: 3
+    options: ["O(n^2)", "O(n)", "O(n log n)", "O(1)"]
+    answer: "O(n^2)"
+    explanation: "Membership in a list is a hidden O(n) scan inside an O(n) loop."
+    diagnoses_prereq: null

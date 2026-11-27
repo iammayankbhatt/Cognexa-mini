@@ -1,0 +1,25 @@
+questions:
+  - question: "What happens on the call stack when a function is called?"
+    difficulty: 1
+    options: ["A new frame is pushed", "The oldest frame is removed", "Nothing until it returns", "The heap is cleared"]
+    answer: "A new frame is pushed"
+    explanation: "Each call pushes a frame; each return pops it."
+    diagnoses_prereq: functions
+  - question: "A recursive function crashes with `RecursionError: maximum recursion depth exceeded`. What ran out?"
+    difficulty: 2
+    options: ["Space for call stack frames", "Heap memory for lists", "CPU time", "Disk space"]
+    answer: "Space for call stack frames"
+    explanation: "Each active recursive call holds a frame; Python stops at about 1000 frames."
+    diagnoses_prereq: stack_heap_memory
+  - question: "If f calls g and g calls h, which frame is on top while h runs?"
+    difficulty: 1
+    options: ["h", "f", "g", "main"]
+    answer: "h"
+    explanation: "The most recent call is on top; the stack is LIFO."
+    diagnoses_prereq: null
+  - question: "What is the best fix for a correct recursive function that fails on a 50,000-element input?"
+    difficulty: 3
+    options: ["Rewrite it as a loop", "Set the recursion limit to 10**9", "Add a try/except and ignore the error", "Use global variables"]
+    answer: "Rewrite it as a loop"
+    explanation: "Depth equals input size, so an iterative version avoids the frame limit; huge limits risk a hard crash."
+    diagnoses_prereq: null

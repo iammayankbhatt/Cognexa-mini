@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the average time complexity of looking up a key in a Python dict?"
+    difficulty: 1
+    options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"]
+    answer: "O(1)"
+    explanation: "Hashing jumps straight to the bucket."
+    diagnoses_prereq: hash_functions
+  - question: "In separate chaining, what does each bucket hold?"
+    difficulty: 2
+    options: ["A linked list of the entries that hashed there", "Exactly one entry", "A sorted array of all keys", "The hash function"]
+    answer: "A linked list of the entries that hashed there"
+    explanation: "Colliding entries share a bucket via a chain that is scanned on lookup."
+    diagnoses_prereq: singly_linked_list
+  - question: "`counts[word] += 1` on an empty dict raises which error?"
+    difficulty: 1
+    options: ["KeyError", "IndexError", "TypeError", "ValueError"]
+    answer: "KeyError"
+    explanation: "The key does not exist yet; use counts.get(word, 0) + 1 or a defaultdict."
+    diagnoses_prereq: null
+  - question: "Why does a hash table resize when its load factor gets high?"
+    difficulty: 3
+    options: ["To keep chains short so operations stay O(1) on average", "To sort the keys", "To free memory", "Because the hash function changes"]
+    answer: "To keep chains short so operations stay O(1) on average"
+    explanation: "More buckets spread the same entries thinner."
+    diagnoses_prereq: null

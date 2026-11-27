@@ -1,0 +1,25 @@
+questions:
+  - question: "What is heap sort's worst-case time complexity?"
+    difficulty: 1
+    options: ["O(n log n)", "O(n^2)", "O(n)", "O(log n)"]
+    answer: "O(n log n)"
+    explanation: "n extractions each cost O(log n) sift-down."
+    diagnoses_prereq: null
+  - question: "In a 0-indexed array heap, what are the children of index i?"
+    difficulty: 2
+    options: ["2i + 1 and 2i + 2", "2i and 2i + 1", "i + 1 and i + 2", "i // 2 and i // 2 + 1"]
+    answer: "2i + 1 and 2i + 2"
+    explanation: "The 2i / 2i + 1 formula is for 1-indexed heaps."
+    diagnoses_prereq: binary_heap
+  - question: "Heap sort is like which elementary sort, made faster by a heap?"
+    difficulty: 2
+    options: ["Selection sort", "Insertion sort", "Bubble sort", "Merge sort"]
+    answer: "Selection sort"
+    explanation: "It repeatedly selects the maximum, but in O(log n) instead of O(n)."
+    diagnoses_prereq: elementary_sorts
+  - question: "How much extra space does heap sort use?"
+    difficulty: 2
+    options: ["O(1)", "O(n)", "O(log n) for a second heap", "O(n log n)"]
+    answer: "O(1)"
+    explanation: "The heap and the sorted region share the same array."
+    diagnoses_prereq: null

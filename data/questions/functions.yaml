@@ -1,0 +1,25 @@
+questions:
+  - question: "What does a Python function return if it reaches the end without a `return` statement?"
+    difficulty: 1
+    options: ["None", "0", "The last computed value", "It raises an error"]
+    answer: "None"
+    explanation: "Falling off the end of a function returns `None`, a common cause of `NoneType` errors later."
+    diagnoses_prereq: null
+  - question: "A function `f(items)` runs `items.append(1)`. What happens to the caller's list?"
+    difficulty: 2
+    options: ["It now ends with 1", "It is unchanged", "It becomes [1]", "Python raises an error"]
+    answer: "It now ends with 1"
+    explanation: "Arguments are passed by object reference, so mutating the list mutates the caller's object."
+    diagnoses_prereq: null
+  - question: "`count = 0` at module level and `def inc(): count += 1`. Calling `inc()` raises which error?"
+    difficulty: 2
+    options: ["UnboundLocalError", "NameError", "TypeError", "No error"]
+    answer: "UnboundLocalError"
+    explanation: "Assigning to `count` inside the function makes it local, and it is read before being assigned."
+    diagnoses_prereq: null
+  - question: "In `def find(a, t): for x in a: if x == t: return True` followed by `return False` after the loop, when does `return False` run?"
+    difficulty: 2
+    options: ["Only when the loop finishes without finding t", "After every iteration", "Always, after return True", "Never"]
+    answer: "Only when the loop finishes without finding t"
+    explanation: "`return True` exits the whole function immediately, like a `break` that also leaves the function."
+    diagnoses_prereq: control_flow

@@ -1,0 +1,25 @@
+questions:
+  - question: "What is the time complexity of reading `a[i]` from an array?"
+    difficulty: 1
+    options: ["O(1)", "O(log n)", "O(n)", "O(i)"]
+    answer: "O(1)"
+    explanation: "The address is computed as start + i * size, so access takes constant time."
+    diagnoses_prereq: null
+  - question: "For `a = [10, 20, 30]`, which expression raises `IndexError`?"
+    difficulty: 1
+    options: ["a[3]", "a[-1]", "a[0]", "a[2]"]
+    answer: "a[3]"
+    explanation: "Valid indices are 0..2 (and -3..-1); index 3 is one past the end."
+    diagnoses_prereq: null
+  - question: "Why is inserting at the front of an array O(n)?"
+    difficulty: 2
+    options: ["Every existing element must shift one position", "The array must be sorted again", "Python checks every index", "Memory must be freed"]
+    answer: "Every existing element must shift one position"
+    explanation: "Contiguous storage means all later elements move to make room."
+    diagnoses_prereq: null
+  - question: "`for i in range(len(a) + 1): print(a[i])` crashes on the last iteration. What is the root cause?"
+    difficulty: 2
+    options: ["The loop bound is off by one", "Arrays cannot be printed", "len() is wrong for lists", "print needs a string"]
+    answer: "The loop bound is off by one"
+    explanation: "`range(len(a))` already covers every index; adding 1 reaches index len(a)."
+    diagnoses_prereq: control_flow

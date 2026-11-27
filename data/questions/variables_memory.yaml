@@ -1,0 +1,25 @@
+questions:
+  - question: "After `a = [1, 2]; b = a; b.append(3)`, what is `a`?"
+    difficulty: 1
+    options: ["[1, 2]", "[1, 2, 3]", "[3]", "An error is raised"]
+    answer: "[1, 2, 3]"
+    explanation: "`b = a` binds a second name to the same list, so appending through `b` is visible through `a`."
+    diagnoses_prereq: null
+  - question: "After `x = 5; y = x; x = x + 1`, what is `y`?"
+    difficulty: 1
+    options: ["5", "6", "None", "It depends on the computer"]
+    answer: "5"
+    explanation: "`x + 1` creates a new integer and rebinds only `x`; `y` still refers to 5."
+    diagnoses_prereq: null
+  - question: "Which comparison should you use to check whether two variables hold equal values?"
+    difficulty: 2
+    options: ["==", "is", "=", "id()"]
+    answer: "=="
+    explanation: "`==` compares values; `is` compares object identity and `=` is assignment."
+    diagnoses_prereq: null
+  - question: "What does `s = 'hi'; s.upper(); print(s)` print?"
+    difficulty: 2
+    options: ["hi", "HI", "None", "It raises TypeError"]
+    answer: "hi"
+    explanation: "Strings are immutable: `upper()` returns a new string that is discarded, so `s` is unchanged."
+    diagnoses_prereq: null

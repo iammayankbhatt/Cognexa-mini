@@ -1,0 +1,25 @@
+questions:
+  - question: "What precondition must hold for binary search to work?"
+    difficulty: 1
+    options: ["The array must be sorted", "The array must have even length", "The array must contain no duplicates", "The array must be a linked list"]
+    answer: "The array must be sorted"
+    explanation: "Discarding half the range is only valid when order tells you where the target can be."
+    diagnoses_prereq: null
+  - question: "About how many comparisons does binary search need for 1,000,000 elements?"
+    difficulty: 1
+    options: ["About 20", "About 1,000", "About 500,000", "About 1,000,000"]
+    answer: "About 20"
+    explanation: "log2(1,000,000) is roughly 20."
+    diagnoses_prereq: time_complexity
+  - question: "Your binary search with `while lo <= hi` uses `lo = mid` and hangs. Why?"
+    difficulty: 2
+    options: ["When lo == hi the range never shrinks", "mid is computed incorrectly", "Python integers overflow", "The array is too short"]
+    answer: "When lo == hi the range never shrinks"
+    explanation: "Use `lo = mid + 1` so every iteration removes at least one element."
+    diagnoses_prereq: null
+  - question: "Why is binary search on a singly linked list not O(log n)?"
+    difficulty: 3
+    options: ["Reaching the middle element costs O(n)", "Linked lists cannot be sorted", "Comparisons are slower on nodes", "It is O(log n) anyway"]
+    answer: "Reaching the middle element costs O(n)"
+    explanation: "Binary search relies on O(1) array indexing."
+    diagnoses_prereq: arrays

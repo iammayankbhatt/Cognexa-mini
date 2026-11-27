@@ -1,0 +1,25 @@
+questions:
+  - question: "A tree has 10 nodes. How many edges does it have?"
+    difficulty: 1
+    options: ["9", "10", "11", "It depends on the shape"]
+    answer: "9"
+    explanation: "Every node except the root has exactly one edge to its parent: n - 1 edges."
+    diagnoses_prereq: null
+  - question: "What is the depth of the root node?"
+    difficulty: 1
+    options: ["0", "1", "The tree height", "Undefined"]
+    answer: "0"
+    explanation: "Depth counts edges from the root, so the root itself is at depth 0."
+    diagnoses_prereq: null
+  - question: "A linked list is a special case of a tree in which:"
+    difficulty: 2
+    options: ["Every node has at most one child", "Every node has two children", "There is no root", "Nodes have no values"]
+    answer: "Every node has at most one child"
+    explanation: "The single 'next' reference is the only child reference."
+    diagnoses_prereq: singly_linked_list
+  - question: "Why are tree algorithms naturally recursive?"
+    difficulty: 2
+    options: ["Each child is the root of its own subtree", "Trees are stored on the call stack", "Loops cannot visit trees", "Trees always have height log n"]
+    answer: "Each child is the root of its own subtree"
+    explanation: "Solving a tree reduces to solving smaller subtrees and combining."
+    diagnoses_prereq: null

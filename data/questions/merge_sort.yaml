@@ -1,0 +1,25 @@
+questions:
+  - question: "What is merge sort's worst-case time complexity?"
+    difficulty: 1
+    options: ["O(n log n)", "O(n^2)", "O(n)", "O(log n)"]
+    answer: "O(n log n)"
+    explanation: "log n levels with O(n) merge work each, regardless of input order."
+    diagnoses_prereq: divide_and_conquer
+  - question: "What extra space does standard merge sort on arrays need?"
+    difficulty: 2
+    options: ["O(n)", "O(1)", "O(log n) only", "O(n^2)"]
+    answer: "O(n)"
+    explanation: "Merging builds a new output array."
+    diagnoses_prereq: null
+  - question: "Which comparison in merge keeps merge sort stable?"
+    difficulty: 2
+    options: ["left[i] <= right[j]", "left[i] < right[j]", "left[i] > right[j]", "left[i] != right[j]"]
+    answer: "left[i] <= right[j]"
+    explanation: "On ties the element from the left half, which came first, is taken first."
+    diagnoses_prereq: elementary_sorts
+  - question: "A merge loop stops when either half is exhausted but never copies the leftovers. What is the symptom?"
+    difficulty: 2
+    options: ["Elements are missing from the output", "Output is reversed", "RecursionError", "Output is unchanged"]
+    answer: "Elements are missing from the output"
+    explanation: "The remaining elements of the other half must be appended."
+    diagnoses_prereq: null

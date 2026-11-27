@@ -48,3 +48,8 @@ def test_invalid_answer_and_fake_diagnosis_detected(tmp_path):
     errors = check_questions("z", {"prerequisites": ["arrays"]}, tmp_path)
     assert any("invalid answer" in e for e in errors)
     assert any("not a real prerequisite" in e for e in errors)
+
+
+def test_all_data_is_complete_and_valid():
+    """Strict mode: every note, question file and the testset exist and pass."""
+    assert validate(run_code=False) == []

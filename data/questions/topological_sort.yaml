@@ -1,0 +1,25 @@
+questions:
+  - question: "Topological sort is only possible on which kind of graph?"
+    difficulty: 1
+    options: ["A directed acyclic graph", "An undirected graph", "A weighted graph", "A complete graph"]
+    answer: "A directed acyclic graph"
+    explanation: "A cycle means no vertex in it can come first."
+    diagnoses_prereq: null
+  - question: "In the DFS method, when is a vertex added to the output list?"
+    difficulty: 2
+    options: ["When its DFS call finishes", "When it is first visited", "When its in-degree is zero", "Before visiting any vertex"]
+    answer: "When its DFS call finishes"
+    explanation: "Reverse finishing order is a topological order."
+    diagnoses_prereq: dfs
+  - question: "In Kahn's algorithm, which vertices start in the queue?"
+    difficulty: 2
+    options: ["Those with in-degree zero", "Those with out-degree zero", "All vertices", "The vertex with most edges"]
+    answer: "Those with in-degree zero"
+    explanation: "They have no prerequisites and can go first."
+    diagnoses_prereq: null
+  - question: "Kahn's algorithm outputs 4 of 6 vertices and the queue is empty. What does this mean?"
+    difficulty: 3
+    options: ["The graph contains a cycle", "The graph is disconnected", "Two vertices have no edges", "The algorithm has a bug"]
+    answer: "The graph contains a cycle"
+    explanation: "Vertices on a cycle never reach in-degree zero."
+    diagnoses_prereq: null
